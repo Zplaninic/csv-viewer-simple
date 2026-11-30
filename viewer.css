@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --fg: #1c1e21;
+  --muted: #6b7280;
+  --line: #e3e5e8;
+  --head: #f4f5f7;
+  --hover: #eef4ff;
+  --accent: #2563eb;
+}
+:root[data-theme="grey"] {
+  color-scheme: dark;
+  --bg: #2b2d31;
+  --fg: #dcdfe4;
+  --muted: #9aa0a8;
+  --line: #3e4147;
+  --head: #34363b;
+  --hover: #3a4352;
+  --accent: #7fb0ff;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000;
+  --fg: #e4e6ea;
+  --muted: #8b929c;
+  --line: #26292e;
+  --head: #101214;
+  --hover: #16202e;
+  --accent: #6ea0ff;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  font-family: system-ui, sans-serif;
+}
+#name { font-weight: 600; }
+#stats { color: var(--muted); margin-right: auto; }
+#filter, button {
+  font: inherit;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+#filter { width: 220px; }
+button { cursor: pointer; }
+
+main { flex: 1; overflow: auto; position: relative; }
+#empty {
+  position: absolute;
+  inset: 16px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font: 18px system-ui, sans-serif;
+}
+body.dragging main { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+table { border-collapse: separate; border-spacing: 0; }
+th, td {
+  padding: 4px 10px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  white-space: pre;
+  max-width: 480px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--head);
+  cursor: pointer;
+  user-select: none;
+}
+th[data-dir="1"]::after { content: " ▲"; color: var(--accent); }
+th[data-dir="-1"]::after { content: " ▼"; color: var(--accent); }
+td.n, th.n {
+  position: sticky;
+  left: 0;
+  background: var(--head);
+  color: var(--muted);
+  text-align: right;
+  cursor: default;
+}
+th.n { z-index: 2; }
+td.num { text-align: right; }
+tbody tr:hover td:not(.n) { background: var(--hover); }

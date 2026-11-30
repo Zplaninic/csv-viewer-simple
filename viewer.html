@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CSV Viewer</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <header>
+    <span id="name">CSV Viewer</span>
+    <span id="stats"></span>
+    <input id="filter" type="search" placeholder="Filter rows…" hidden>
+    <button id="theme"></button>
+    <button id="open">Open file</button>
+    <input id="file" type="file" accept=".csv,.tsv,.txt,text/csv" hidden>
+  </header>
+  <main id="scroll">
+    <div id="empty">Drop a CSV file here</div>
+    <table id="table" hidden>
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </main>
+  <script src="viewer.js"></script>
+</body>
+</html>
